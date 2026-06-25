@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+
+  --color-forest-50: #f0f7f2;
+  --color-forest-100: #dceee3;
+  --color-forest-200: #bbddc8;
+  --color-forest-300: #8fc4a3;
+  --color-forest-400: #6b9e78;
+  --color-forest-500: #4a7c59;
+  --color-forest-600: #3a6349;
+  --color-forest-700: #2d5a3d;
+  --color-forest-800: #254a33;
+  --color-forest-900: #1a3c2a;
+  --color-forest-950: #0f2419;
+
+  --color-beige-50: #faf8f5;
+  --color-beige-100: #f5f0e8;
+  --color-beige-200: #e8dfd0;
+  --color-beige-300: #d4c4ad;
+  --color-beige-400: #b8a088;
+
+  --shadow-card: 0 4px 24px -4px rgb(26 60 42 / 0.08);
+  --shadow-card-hover: 0 12px 40px -8px rgb(26 60 42 / 0.15);
+  --shadow-nav: 0 1px 0 rgb(26 60 42 / 0.06);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans antialiased bg-beige-50 text-forest-900 dark:bg-forest-950 dark:text-beige-100;
+  }
+
+  ::selection {
+    @apply bg-forest-400/30 text-forest-900;
+  }
+}
+
+@layer utilities {
+  .text-display {
+    font-family: var(--font-display);
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.5s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.3s ease-out forwards;
+  }
+
+  .skeleton {
+    @apply bg-forest-200/40 dark:bg-forest-800/60 animate-pulse rounded-lg;
+  }
+
+  .safe-area-pb {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
