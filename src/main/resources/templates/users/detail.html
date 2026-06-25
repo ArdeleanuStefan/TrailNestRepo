@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/admin-layout :: head('Detalii utilizator')}"></head>
+<body class="admin-body">
+<div class="admin-shell">
+    <aside th:replace="~{fragments/admin-layout :: sidebar('users')}"></aside>
+    <div class="admin-main">
+        <header th:replace="~{fragments/admin-layout :: topbar}"></header>
+        <div class="admin-content">
+            <a th:href="@{/admin/users}" class="back-link">← Înapoi la utilizatori</a>
+            <div class="page-header">
+                <div><h1 th:text="${user.username}"></h1><p class="page-subtitle" th:text="${user.email}"></p></div>
+                <div class="page-actions"><a th:href="@{/admin/users/{id}/edit(id=${user.id})}" class="btn btn-primary">Editează</a></div>
+            </div>
+            <div class="panel panel-padded">
+                <dl class="detail-grid">
+                    <div class="detail-item"><dt>Email</dt><dd th:text="${user.email}"></dd></div>
+                    <div class="detail-item"><dt>Roluri</dt><dd th:text="${user.roles}"></dd></div>
+                    <div class="detail-item"><dt>Status</dt><dd th:text="${user.enabled} ? 'Activ' : 'Inactiv'"></dd></div>
+                </dl>
+                <div th:if="${user.profile != null}" style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--border)">
+                    <h2 class="section-title">Profil</h2>
+                    <dl class="detail-grid">
+                        <div class="detail-item" th:if="${user.profile.bio}"><dt>Bio</dt><dd th:text="${user.profile.bio}"></dd></div>
+                        <div class="detail-item" th:if="${user.profile.city}"><dt>Oraș</dt><dd th:text="${user.profile.city}"></dd></div>
+                        <div class="detail-item" th:if="${user.profile.phone}"><dt>Telefon</dt><dd th:text="${user.profile.phone}"></dd></div>
+                    </dl>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<th:block th:replace="~{fragments/admin-layout :: scripts}"></th:block>
+</body>
+</html>

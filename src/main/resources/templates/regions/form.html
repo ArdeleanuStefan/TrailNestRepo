@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/admin-layout :: head('Formular regiune')}"></head>
+<body class="admin-body">
+<div class="admin-shell">
+    <aside th:replace="~{fragments/admin-layout :: sidebar('regions')}"></aside>
+    <div class="admin-main">
+        <header th:replace="~{fragments/admin-layout :: topbar}"></header>
+        <div class="admin-content">
+            <a th:href="@{/admin/regions}" class="back-link">← Înapoi la regiuni</a>
+            <div class="page-header"><h1 th:text="${region.id != null ? 'Editează regiune' : 'Regiune nouă'}"></h1></div>
+            <form class="form-card"
+                  th:action="${region.id != null ? '/admin/regions/' + region.id : '/admin/regions'}"
+                  th:object="${region}" method="post" data-validate>
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                <div class="form-group"><label>Nume</label><input th:field="*{name}" required/></div>
+                <div class="form-group"><label>Descriere</label><textarea th:field="*{description}" rows="3"></textarea></div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Salvează</button>
+                    <a th:href="@{/admin/regions}" class="btn btn-outline">Anulează</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<th:block th:replace="~{fragments/admin-layout :: scripts}"></th:block>
+</body>
+</html>

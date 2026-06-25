@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/admin-layout :: head('Trasee')}"></head>
+<body class="admin-body">
+<div class="admin-shell">
+    <aside th:replace="~{fragments/admin-layout :: sidebar('trails')}"></aside>
+    <div class="admin-main">
+        <header th:replace="~{fragments/admin-layout :: topbar}"></header>
+        <div class="admin-content">
+            <div th:replace="~{fragments/admin-layout :: alerts}"></div>
+            <div class="page-header">
+                <div>
+                    <h1>Trasee montane</h1>
+                    <p class="page-subtitle">Gestionează traseele disponibile pe platformă</p>
+                </div>
+                <div class="page-actions" sec:authorize="hasRole('ADMIN')">
+                    <a th:href="@{/admin/trails/new}" class="btn btn-primary">+ Adaugă traseu</a>
+                </div>
+            </div>
+            <div class="panel">
+                <div th:replace="~{fragments/pagination :: sortControls('/admin/trails')}"></div>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                        <tr><th>Nume</th><th>Dificultate</th><th>Lungime</th><th>Regiune</th><th>Acțiuni</th></tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="trail : ${trails.content}">
+                            <td><strong th:text="${trail.name}"></strong></td>
+                            <td><span class="badge badge-green" th:text="${trail.difficulty}"></span></td>
+                            <td th:text="${trail.lengthKm} + ' km'"></td>
+                            <td th:text="${trail.region.name}"></td>
+                            <td>
+                                <div class="table-actions">
+                                    <a th:href="@{/admin/trails/{id}(id=${trail.id})}" class="btn btn-outline btn-sm">Detalii</a>
+                                    <span sec:authorize="hasRole('ADMIN')">
+                                        <a th:href="@{/admin/trails/{id}/edit(id=${trail.id})}" class="btn btn-ghost btn-sm">Edit</a>
+                                        <form th:action="@{/admin/trails/{id}/delete(id=${trail.id})}" method="post" class="inline-form">
+                                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                                            <button type="submit" class="btn btn-danger btn-sm">Șterge</button>
+                                        </form>
+                                    </span>
+                                </div>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div th:replace="~{fragments/pagination :: pagination(${trails}, '/admin/trails')}"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<th:block th:replace="~{fragments/admin-layout :: scripts}"></th:block>
+</body>
+</html>

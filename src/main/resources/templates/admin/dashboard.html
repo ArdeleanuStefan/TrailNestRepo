@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/admin-layout :: head('Panou administrare')}"></head>
+<body class="admin-body">
+<div class="admin-shell">
+    <aside th:replace="~{fragments/admin-layout :: sidebar('dashboard')}"></aside>
+    <div class="admin-main">
+        <header th:replace="~{fragments/admin-layout :: topbar}"></header>
+        <div class="admin-content">
+            <div th:replace="~{fragments/admin-layout :: alerts}"></div>
+
+            <div class="page-header">
+                <div>
+                    <h1>Panou administrare</h1>
+                    <p class="page-subtitle">Gestionează trasee, cazări glamping, recenzii și rezervări</p>
+                </div>
+            </div>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <a th:href="@{/admin/trails}">
+                        <div class="stat-icon">🥾</div>
+                        <div class="stat-label">Trasee</div>
+                        <div class="stat-value" th:text="${trailCount}">0</div>
+                    </a>
+                </div>
+                <div class="stat-card">
+                    <a th:href="@{/admin/glampings}">
+                        <div class="stat-icon">⛺</div>
+                        <div class="stat-label">Glamping</div>
+                        <div class="stat-value" th:text="${glampingCount}">0</div>
+                    </a>
+                </div>
+                <div class="stat-card">
+                    <a th:href="@{/admin/reviews}">
+                        <div class="stat-icon">★</div>
+                        <div class="stat-label">Recenzii</div>
+                        <div class="stat-value" th:text="${reviewCount}">0</div>
+                    </a>
+                </div>
+                <div class="stat-card">
+                    <a th:href="@{/admin/bookings}">
+                        <div class="stat-icon">📅</div>
+                        <div class="stat-label">Rezervări</div>
+                        <div class="stat-value" th:text="${bookingCount}">0</div>
+                    </a>
+                </div>
+                <div class="stat-card" sec:authorize="hasRole('ADMIN')">
+                    <a th:href="@{/admin/users}">
+                        <div class="stat-icon">👤</div>
+                        <div class="stat-label">Utilizatori</div>
+                        <div class="stat-value" th:text="${userCount}">0</div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <section class="panel">
+                    <div class="panel-padded">
+                        <h2 class="section-title">Trasee recente</h2>
+                        <div class="card-grid">
+                            <div class="card" th:each="trail : ${trails}">
+                                <h3 th:text="${trail.name}">Traseu</h3>
+                                <p class="card-meta" th:text="${trail.region.name} + ' · ' + ${trail.difficulty}"></p>
+                                <a th:href="@{/admin/trails/{id}(id=${trail.id})}" class="btn btn-outline btn-sm">Detalii</a>
+                            </div>
+                        </div>
+                        <a th:href="@{/admin/trails}" class="btn btn-ghost btn-sm" style="margin-top:1rem">Vezi toate traseele →</a>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <div class="panel-padded">
+                        <h2 class="section-title">Recenzii recente</h2>
+                        <div th:each="review : ${reviews}" class="card" style="margin-bottom:0.75rem">
+                            <h3 th:text="${review.trail.name}">Traseu</h3>
+                            <p class="card-meta">
+                                <span th:text="${review.user.username}"></span> ·
+                                <span th:text="${review.rating} + ' ★'"></span> ·
+                                <span th:text="${review.reviewDate}"></span>
+                            </p>
+                        </div>
+                        <a th:href="@{/admin/reviews}" class="btn btn-ghost btn-sm" style="margin-top:0.5rem">Vezi toate recenziile →</a>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+</div>
+<th:block th:replace="~{fragments/admin-layout :: scripts}"></th:block>
+</body>
+</html>

@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: trailnest-db
+    environment:
+      POSTGRES_DB: trailnest
+      POSTGRES_USER: trailnest
+      POSTGRES_PASSWORD: trailnest
+    ports:
+      - "5432:5432"
+    volumes:
+      - trailnest_pg_data:/var/lib/postgresql/data
+
+volumes:
+  trailnest_pg_data:

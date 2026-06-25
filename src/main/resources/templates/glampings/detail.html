@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/admin-layout :: head(${glamping.name})}"></head>
+<body class="admin-body">
+<div class="admin-shell">
+    <aside th:replace="~{fragments/admin-layout :: sidebar('glampings')}"></aside>
+    <div class="admin-main">
+        <header th:replace="~{fragments/admin-layout :: topbar}"></header>
+        <div class="admin-content">
+            <a th:href="@{/admin/glampings}" class="back-link">← Înapoi la glamping</a>
+            <div class="page-header">
+                <div><h1 th:text="${glamping.name}"></h1><p class="page-subtitle" th:text="${glamping.location}"></p></div>
+                <div class="page-actions" sec:authorize="hasRole('ADMIN')">
+                    <a th:href="@{/admin/glampings/{id}/edit(id=${glamping.id})}" class="btn btn-primary">Editează</a>
+                </div>
+            </div>
+            <div class="panel panel-padded">
+                <p th:text="${glamping.description}" style="margin-top:0;color:var(--text-muted)"></p>
+                <dl class="detail-grid">
+                    <div class="detail-item"><dt>Preț/noapte</dt><dd th:text="${glamping.pricePerNight} + ' RON'"></dd></div>
+                    <div class="detail-item"><dt>Capacitate</dt><dd th:text="${glamping.capacity} + ' persoane'"></dd></div>
+                    <div class="detail-item"><dt>Regiune</dt><dd th:text="${glamping.region.name}"></dd></div>
+                </dl>
+            </div>
+        </div>
+    </div>
+</div>
+<th:block th:replace="~{fragments/admin-layout :: scripts}"></th:block>
+</body>
+</html>

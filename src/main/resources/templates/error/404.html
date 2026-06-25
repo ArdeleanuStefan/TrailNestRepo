@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/admin-layout :: head('Pagină negăsită')}"></head>
+<body class="auth-body">
+<div class="auth-card error-page">
+    <h1 th:text="${code} ?: '404'">404</h1>
+    <p th:text="${message} ?: 'Pagina solicitată nu a fost găsită.'"></p>
+    <a th:href="@{/admin}" class="btn btn-primary">Panou admin</a>
+    <a th:href="@{/}" class="btn btn-outline" style="margin-left:0.5rem">Site public</a>
+</div>
+</body>
+</html>

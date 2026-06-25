@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/admin-layout :: head(${trail.name})}"></head>
+<body class="admin-body">
+<div class="admin-shell">
+    <aside th:replace="~{fragments/admin-layout :: sidebar('trails')}"></aside>
+    <div class="admin-main">
+        <header th:replace="~{fragments/admin-layout :: topbar}"></header>
+        <div class="admin-content">
+            <a th:href="@{/admin/trails}" class="back-link">← Înapoi la trasee</a>
+            <div class="page-header">
+                <div>
+                    <h1 th:text="${trail.name}"></h1>
+                    <p class="page-subtitle" th:text="${trail.location}"></p>
+                </div>
+                <div class="page-actions" sec:authorize="hasRole('ADMIN')">
+                    <a th:href="@{/admin/trails/{id}/edit(id=${trail.id})}" class="btn btn-primary">Editează</a>
+                </div>
+            </div>
+            <div class="panel panel-padded">
+                <p th:text="${trail.description}" style="margin-top:0;color:var(--text-muted)"></p>
+                <dl class="detail-grid">
+                    <div class="detail-item"><dt>Dificultate</dt><dd th:text="${trail.difficulty}"></dd></div>
+                    <div class="detail-item"><dt>Lungime</dt><dd th:text="${trail.lengthKm} + ' km'"></dd></div>
+                    <div class="detail-item"><dt>Durată</dt><dd th:text="${trail.durationHours} + ' ore'"></dd></div>
+                    <div class="detail-item"><dt>Denivelare</dt><dd th:text="${trail.elevationGainM} + ' m'"></dd></div>
+                    <div class="detail-item"><dt>Regiune</dt><dd th:text="${trail.region.name}"></dd></div>
+                    <div class="detail-item"><dt>Aglomerare</dt><dd th:text="${trail.crowdLevel}"></dd></div>
+                </dl>
+            </div>
+        </div>
+    </div>
+</div>
+<th:block th:replace="~{fragments/admin-layout :: scripts}"></th:block>
+</body>
+</html>

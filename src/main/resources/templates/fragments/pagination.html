@@ -1,0 +1,42 @@
+<div th:fragment="pagination(pageObj, baseUrl)" class="pagination" th:if="${pageObj.totalPages > 1}">
+    <a th:if="${!pageObj.first}"
+       th:href="@{${baseUrl}(page=${pageObj.number - 1}, size=${size}, sortBy=${sortBy}, direction=${direction})}">«</a>
+    <span th:each="i : ${#numbers.sequence(0, pageObj.totalPages - 1)}">
+        <a th:if="${i != pageObj.number}"
+           th:href="@{${baseUrl}(page=${i}, size=${size}, sortBy=${sortBy}, direction=${direction})}"
+           th:text="${i + 1}">1</a>
+        <strong th:if="${i == pageObj.number}" th:text="${i + 1}">1</strong>
+    </span>
+    <a th:if="${!pageObj.last}"
+       th:href="@{${baseUrl}(page=${pageObj.number + 1}, size=${size}, sortBy=${sortBy}, direction=${direction})}">»</a>
+    <span class="page-info" th:text="'Pagina ' + (${pageObj.number} + 1) + ' din ' + ${pageObj.totalPages}"></span>
+</div>
+
+<div th:fragment="sortControls(baseUrl)" class="toolbar">
+    <form th:action="@{${baseUrl}}" method="get" class="sort-controls">
+        <label>Sortare
+            <select name="sortBy">
+                <option value="name" th:selected="${sortBy == 'name'}">Nume</option>
+                <option value="id" th:selected="${sortBy == 'id'}">ID</option>
+                <option value="checkIn" th:selected="${sortBy == 'checkIn'}">Check-in</option>
+                <option value="reviewDate" th:selected="${sortBy == 'reviewDate'}">Dată recenzie</option>
+                <option value="pricePerNight" th:selected="${sortBy == 'pricePerNight'}">Preț</option>
+                <option value="lengthKm" th:selected="${sortBy == 'lengthKm'}">Lungime</option>
+            </select>
+        </label>
+        <label>Direcție
+            <select name="direction">
+                <option value="asc" th:selected="${direction == 'asc'}">Crescător</option>
+                <option value="desc" th:selected="${direction == 'desc'}">Descrescător</option>
+            </select>
+        </label>
+        <label>Pe pagină
+            <select name="size">
+                <option value="5" th:selected="${size == 5}">5</option>
+                <option value="10" th:selected="${size == 10}">10</option>
+                <option value="20" th:selected="${size == 20}">20</option>
+            </select>
+        </label>
+        <button type="submit" class="btn btn-outline btn-sm">Aplică</button>
+    </form>
+</div>

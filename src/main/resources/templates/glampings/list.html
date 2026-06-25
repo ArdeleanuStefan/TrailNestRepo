@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/admin-layout :: head('Glamping')}"></head>
+<body class="admin-body">
+<div class="admin-shell">
+    <aside th:replace="~{fragments/admin-layout :: sidebar('glampings')}"></aside>
+    <div class="admin-main">
+        <header th:replace="~{fragments/admin-layout :: topbar}"></header>
+        <div class="admin-content">
+            <div th:replace="~{fragments/admin-layout :: alerts}"></div>
+            <div class="page-header">
+                <div>
+                    <h1>Cazări Glamping</h1>
+                    <p class="page-subtitle">Gestionează locațiile de cazare</p>
+                </div>
+                <div class="page-actions" sec:authorize="hasRole('ADMIN')">
+                    <a th:href="@{/admin/glampings/new}" class="btn btn-primary">+ Adaugă glamping</a>
+                </div>
+            </div>
+            <div class="panel">
+                <div th:replace="~{fragments/pagination :: sortControls('/admin/glampings')}"></div>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead><tr><th>Nume</th><th>Preț/noapte</th><th>Capacitate</th><th>Regiune</th><th>Acțiuni</th></tr></thead>
+                        <tbody>
+                        <tr th:each="g : ${glampings.content}">
+                            <td><strong th:text="${g.name}"></strong></td>
+                            <td th:text="${g.pricePerNight} + ' RON'"></td>
+                            <td th:text="${g.capacity} + ' pers.'"></td>
+                            <td th:text="${g.region.name}"></td>
+                            <td>
+                                <div class="table-actions">
+                                    <a th:href="@{/admin/glampings/{id}(id=${g.id})}" class="btn btn-outline btn-sm">Detalii</a>
+                                    <span sec:authorize="hasRole('ADMIN')">
+                                        <a th:href="@{/admin/glampings/{id}/edit(id=${g.id})}" class="btn btn-ghost btn-sm">Edit</a>
+                                    </span>
+                                </div>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div th:replace="~{fragments/pagination :: pagination(${glampings}, '/admin/glampings')}"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<th:block th:replace="~{fragments/admin-layout :: scripts}"></th:block>
+</body>
+</html>

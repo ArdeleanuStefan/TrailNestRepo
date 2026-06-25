@@ -1,0 +1,521 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-trailnest-api-2026",
+    "name": "TrailNest API",
+    "description": "Colecție Postman pentru API-ul REST TrailNest.\n\n## Pregătire\n1. Pornește PostgreSQL: `docker compose up -d`\n2. Pornește aplicația: `mvn spring-boot:run`\n3. Importă și environment-ul `TrailNest — Local`\n4. Selectează environment-ul în Postman\n\n## Autentificare\n- Login/Register setează cookie-ul de sesiune (`JSESSIONID`)\n- Postman îl reține automat pentru `{{baseUrl}}`\n- Rulează **Login** sau **Register** înainte de **Get current user**\n\n## Conturi demo\n- `user` / `user123`\n- `admin` / `admin123`\n\n## Note\nEndpoint-urile `/admin/*` sunt Thymeleaf (formulare HTML + CSRF), nu sunt incluse aici. Această colecție acoperă API-ul JSON `/api/*`.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "description": "Autentificare bazată pe sesiune (cookie).",
+      "item": [
+        {
+          "name": "Login (user)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Răspuns conține user', function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.user).to.be.an('object');",
+                  "    pm.expect(json.user.username).to.eql(pm.environment.get('login'));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"login\": \"{{login}}\",\n  \"password\": \"{{password}}\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/login",
+            "description": "Autentificare cu username sau email.\n\n**Body:**\n- `login` — username sau email\n- `password` — parolă"
+          },
+          "response": []
+        },
+        {
+          "name": "Login (admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Rol ADMIN', function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.user.roles).to.include('ADMIN');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"login\": \"{{adminLogin}}\",\n  \"password\": \"{{adminPassword}}\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/login",
+            "description": "Login cu contul admin."
+          },
+          "response": []
+        },
+        {
+          "name": "Register",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test('Cont creat', function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.message).to.include('succes');",
+                  "    pm.expect(json.user.roles).to.include('USER');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{registerUsername}}\",\n  \"email\": \"{{registerEmail}}\",\n  \"password\": \"{{registerPassword}}\",\n  \"confirmPassword\": \"{{registerPassword}}\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/register",
+            "description": "Înregistrare cont nou. Schimbă `registerUsername` / `registerEmail` în environment dacă primești 409 Conflict.\n\n**Body:**\n- `username` (3–50 caractere)\n- `email`\n- `password` (min. 6 caractere)\n- `confirmPassword`"
+          },
+          "response": []
+        },
+        {
+          "name": "Get current user (me)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Sesiune activă', function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.user).to.be.an('object');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/auth/me",
+            "description": "Returnează utilizatorul curent. Necesită sesiune (rulează Login înainte)."
+          },
+          "response": []
+        },
+        {
+          "name": "Logout",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/auth/logout",
+            "description": "Închide sesiunea curentă."
+          },
+          "response": []
+        },
+        {
+          "name": "Login — credențiale greșite (401)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 401', function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"login\": \"user\",\n  \"password\": \"gresit\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/login",
+            "description": "Test negativ — parolă incorectă."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Trails",
+      "description": "Trasee montane — citire publică.",
+      "item": [
+        {
+          "name": "List all trails",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Listă JSON', function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json).to.be.an('array');",
+                  "    if (json.length > 0) {",
+                  "        pm.environment.set('trailId', json[0].id);",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/trails",
+            "description": "Listează toate traseele."
+          },
+          "response": []
+        },
+        {
+          "name": "List trails — search",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/trails?search=bucegi",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "trails"],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "bucegi",
+                  "description": "Caută în titlu, locație, regiune"
+                }
+              ]
+            },
+            "description": "Filtrare după text."
+          },
+          "response": []
+        },
+        {
+          "name": "List trails — difficulty",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/trails?difficulty=mediu",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "trails"],
+              "query": [
+                {
+                  "key": "difficulty",
+                  "value": "mediu",
+                  "description": "usor | mediu | dificil"
+                }
+              ]
+            },
+            "description": "Filtrare după dificultate."
+          },
+          "response": []
+        },
+        {
+          "name": "Get trail by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Traseu are id', function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json.id).to.eql(pm.environment.get('trailId'));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/trails/{{trailId}}",
+            "description": "Detalii traseu după ID."
+          },
+          "response": []
+        },
+        {
+          "name": "Get trail — not found (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 404', function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/trails/99999",
+            "description": "Test negativ — ID inexistent."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Glampings",
+      "description": "Unități glamping — citire publică.",
+      "item": [
+        {
+          "name": "List all glampings",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Listă JSON', function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json).to.be.an('array');",
+                  "    if (json.length > 0) {",
+                  "        pm.environment.set('glampingId', json[0].id);",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/glampings",
+            "description": "Listează toate unitățile glamping."
+          },
+          "response": []
+        },
+        {
+          "name": "List glampings — by trailId",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/glampings?trailId={{trailId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "glampings"],
+              "query": [
+                {
+                  "key": "trailId",
+                  "value": "{{trailId}}",
+                  "description": "Filtrează glamping-uri apropiate de traseu"
+                }
+              ]
+            },
+            "description": "Glamping-uri asociate unui traseu."
+          },
+          "response": []
+        },
+        {
+          "name": "Get glamping by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/glampings/{{glampingId}}",
+            "description": "Detalii glamping după ID."
+          },
+          "response": []
+        },
+        {
+          "name": "Get glamping — not found (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 404', function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/glampings/99999",
+            "description": "Test negativ — ID inexistent."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Flow complet (rulează în ordine)",
+      "description": "Folder cu request-uri în ordinea recomandată pentru testare end-to-end.",
+      "item": [
+        {
+          "name": "1. Register sau Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"login\": \"{{login}}\",\n  \"password\": \"{{password}}\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/login"
+          },
+          "response": []
+        },
+        {
+          "name": "2. Verifică sesiunea (me)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/auth/me"
+          },
+          "response": []
+        },
+        {
+          "name": "3. Listează trasee",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/trails"
+          },
+          "response": []
+        },
+        {
+          "name": "4. Detalii traseu",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/trails/{{trailId}}"
+          },
+          "response": []
+        },
+        {
+          "name": "5. Listează glamping",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/glampings"
+          },
+          "response": []
+        },
+        {
+          "name": "6. Logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/auth/logout"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

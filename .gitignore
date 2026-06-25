@@ -1,0 +1,56 @@
+# ── Dependențe (se reinstalează cu npm install) ──
+node_modules/
+
+# ── Build frontend (Vite) ──
+dist/
+dist-ssr/
+
+# ── Build backend (Maven) ──
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# ── Loguri runtime ──
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ── Mediu local / secrete (NU urca pe GitHub!) ──
+.env
+.env.*
+!.env.example
+*.local
+
+# ── Fișiere temporare / test locale ──
+cookies.txt
+cookies*.txt
+tmp-*.html
+*.tmp
+*.swp
+*~
+
+# ── IDE & OS ──
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.DS_Store
+Thumbs.db
+*.iml
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# ── Coverage / rapoarte generate ──
+coverage/
+.nyc_output/
+target/site/
+
+# ── Cursor (editor local) ──
+.cursor/

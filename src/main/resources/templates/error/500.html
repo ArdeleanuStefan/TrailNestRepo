@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/admin-layout :: head('Eroare')}"></head>
+<body class="auth-body">
+<div class="auth-card error-page">
+    <h1>500</h1>
+    <p th:text="${message} ?: 'A apărut o eroare neașteptată. Încercați din nou.'"></p>
+    <a th:href="@{/admin}" class="btn btn-primary">Panou admin</a>
+</div>
+</body>
+</html>

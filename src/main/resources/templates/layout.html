@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title th:text="${pageTitle != null ? pageTitle + ' | TrailNest' : 'TrailNest'}">TrailNest</title>
+    <link rel="stylesheet" th:href="@{/admin/css/style.css}"/>
+</head>
+<body>
+<header class="header">
+    <div class="container header-inner">
+        <a th:href="@{/}" class="logo">TrailNest</a>
+        <nav class="nav">
+            <a th:href="@{/admin/trails}">Trasee</a>
+            <a th:href="@{/admin/glampings}">Glamping</a>
+            <a th:href="@{/admin/reviews}" sec:authorize="isAuthenticated()">Recenzii</a>
+            <a th:href="@{/admin/bookings}" sec:authorize="isAuthenticated()">Rezervări</a>
+            <span sec:authorize="hasRole('ADMIN')" class="admin-links">
+                <a th:href="@{/admin/regions}">Regiuni</a>
+                <a th:href="@{/admin/categories}">Categorii</a>
+                <a th:href="@{/admin/users}">Utilizatori</a>
+            </span>
+        </nav>
+        <div class="auth">
+            <span sec:authorize="isAuthenticated()">
+                <span sec:authentication="name" class="username"></span>
+                <form th:action="@{/admin/logout}" method="post" class="inline-form">
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                    <button type="submit" class="btn btn-link">Logout</button>
+                </form>
+            </span>
+            <span sec:authorize="!isAuthenticated()">
+                <a th:href="@{/admin/login}" class="btn btn-outline">Login</a>
+                <a th:href="@{/admin/register}" class="btn btn-primary">Înregistrare</a>
+            </span>
+        </div>
+    </div>
+</header>
+
+<main class="container main">
+    <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+    <div th:if="${errorMessage}" class="alert alert-error" th:text="${errorMessage}"></div>
+    <div layout:fragment="content"></div>
+</main>
+
+<footer class="footer">
+    <div class="container">TrailNest &copy; 2026 — Proiect AWBD</div>
+</footer>
+<script th:src="@{/admin/js/validation.js}"></script>
+</body>
+</html>

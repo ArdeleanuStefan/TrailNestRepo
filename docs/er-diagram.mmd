@@ -1,0 +1,10 @@
+erDiagram
+    USER ||--o| USER_PROFILE : "has (OneToOne)"
+    USER ||--o{ REVIEW : "writes (OneToMany)"
+    USER ||--o{ BOOKING : "makes (OneToMany)"
+    USER }o--o{ TRAIL : "favorites (ManyToMany)"
+    REGION ||--o{ TRAIL : "contains (OneToMany)"
+    REGION ||--o{ GLAMPING : "contains (OneToMany)"
+    TRAIL }o--o{ CATEGORY : "tagged (ManyToMany)"
+    TRAIL ||--o{ REVIEW : "receives (OneToMany)"
+    GLAMPING ||--o{ BOOKING : "has (OneToMany)"

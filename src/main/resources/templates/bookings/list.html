@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/admin-layout :: head('Rezervări')}"></head>
+<body class="admin-body">
+<div class="admin-shell">
+    <aside th:replace="~{fragments/admin-layout :: sidebar('bookings')}"></aside>
+    <div class="admin-main">
+        <header th:replace="~{fragments/admin-layout :: topbar}"></header>
+        <div class="admin-content">
+            <div th:replace="~{fragments/admin-layout :: alerts}"></div>
+            <div class="page-header">
+                <div><h1>Rezervări glamping</h1><p class="page-subtitle">Rezervări active și istoric</p></div>
+                <div class="page-actions"><a th:href="@{/admin/bookings/new}" class="btn btn-primary">+ Rezervare nouă</a></div>
+            </div>
+            <div class="panel">
+                <div th:replace="~{fragments/pagination :: sortControls('/admin/bookings')}"></div>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead><tr><th>Glamping</th><th>Utilizator</th><th>Check-in</th><th>Check-out</th><th>Total</th><th>Status</th><th>Acțiuni</th></tr></thead>
+                        <tbody>
+                        <tr th:each="b : ${bookings.content}">
+                            <td><strong th:text="${b.glamping.name}"></strong></td>
+                            <td th:text="${b.user.username}"></td>
+                            <td th:text="${b.checkIn}"></td>
+                            <td th:text="${b.checkOut}"></td>
+                            <td th:text="${b.totalPrice} + ' RON'"></td>
+                            <td><span class="badge badge-green" th:text="${b.status}"></span></td>
+                            <td>
+                                <div class="table-actions">
+                                    <a th:href="@{/admin/bookings/{id}/edit(id=${b.id})}" class="btn btn-outline btn-sm">Edit</a>
+                                    <form th:action="@{/admin/bookings/{id}/delete(id=${b.id})}" method="post" class="inline-form">
+                                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                                        <button type="submit" class="btn btn-danger btn-sm">Șterge</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div th:replace="~{fragments/pagination :: pagination(${bookings}, '/admin/bookings')}"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<th:block th:replace="~{fragments/admin-layout :: scripts}"></th:block>
+</body>
+</html>
